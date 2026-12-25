@@ -1,0 +1,27 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+
+# Backend
+backend/venv/
+backend/.env
+
+# Frontend
+frontend/node_modules/
+frontend/dist/
+frontend/.env
+
+# Project Reports & Documentation Generation (Local only)
+PrepAI_Project_Report.*
+PrepAI_Report_Edge.pdf
+generate_html.py
+generate_report.py
+*.docx
+*.pdf
+
+# General
+.DS_Store
+Thumbs.db
