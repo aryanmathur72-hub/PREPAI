@@ -8,6 +8,7 @@ from app.routers import auth, resume, interview
 from app.core.deps import get_current_user
 from fastapi import  Request
 from fastapi.responses import JSONResponse
+import os
 
 app = FastAPI()
 
@@ -17,6 +18,9 @@ origins = [
     "http://127.0.0.1:5173",
     "https://ai-prep-murex.vercel.app"
 ]
+frontend_url = os.getenv("FRONTEND_URL")
+if frontend_url:
+    origins.append(frontend_url.rstrip("/"))
 
 app.add_middleware(
     CORSMiddleware,
@@ -45,11 +49,13 @@ app.include_router(resume.router)
 app.include_router(interview.router)
 with engine.connect() as connection:
     connection.execute(text("CREATE EXTENSION IF NOT EXISTS vector;"))
+    connection.commit()
+Base.metadata.create_all(bind=engine)
+with engine.connect() as connection:
     connection.execute(text("ALTER TABLE interview_question ADD COLUMN IF NOT EXISTS parent_id INTEGER REFERENCES interview_question(id) ON DELETE CASCADE;"))
     connection.execute(text("ALTER TABLE interview_question ADD COLUMN IF NOT EXISTS is_follow_up BOOLEAN DEFAULT FALSE;"))
     connection.execute(text("ALTER TABLE interview_question ADD COLUMN IF NOT EXISTS follow_up_depth INTEGER DEFAULT 0;"))
     connection.commit()
-Base.metadata.create_all(bind=engine)
 
 @app.get("/")
 def root():

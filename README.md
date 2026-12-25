@@ -94,6 +94,19 @@ Start the Vite development server:
 npm run dev
 ```
 
+## ☁️ Deploying on Render
+
+This repository includes a `render.yaml` Blueprint for the frontend, backend,
+Redis cache, and PostgreSQL database. In the Render dashboard, create a new
+Blueprint and select this repository. Provide the requested Groq, Cohere, and
+Cloudinary credentials as secret environment variables; do not commit them to
+the repository.
+
+The Blueprint uses Render's free PostgreSQL and Key Value plans for testing.
+Free PostgreSQL databases expire after 30 days and can be deleted afterward,
+so upgrade the database or use a persistent hosted database before storing
+important data.
+
 ## 🏗️ Architecture Highlights
 
 - **Connection Pooling Optimization**: Load tested with **Locust** to identify connection bottlenecks. Tuned SQLAlchemy `max_overflow` and `pool_size`, and migrated to Supabase's transaction pooler (port 6543) to support 100,000+ simulated concurrent requests without exhausting DB connections.
